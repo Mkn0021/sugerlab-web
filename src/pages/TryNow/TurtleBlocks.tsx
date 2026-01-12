@@ -3,12 +3,12 @@ import Footer from '@/sections/Footer';
 import FeatureSection from '@/components/TryNow/FeatureSection';
 import Paragraph from '@/components/TryNow/Paragraph';
 import { motion } from 'framer-motion';
-import { fadeInUpAnimation, zoomFadeInAnimation } from '@/styles/Animations.ts';
+import { fadeInUpAnimation } from '@/styles/Animations.ts';
 import {
   turtleBlocksData,
   turtleBlocksSections,
-  mockupImage,
 } from '@/constants/TryNowData/turtleBlocksData';
+import { Laptop } from './Laptop';
 
 const TurtleBlocksPage = () => {
   return (
@@ -50,14 +50,12 @@ const TurtleBlocksPage = () => {
           probably want to use Turtle Blocks rather than Turtle Blocks JS.
         </p>
 
-        <motion.img
-          src={mockupImage.path}
-          alt="TurtleMockup"
-          variants={zoomFadeInAnimation}
-          initial="initial"
-          animate="animate"
-          className="w-[80%] mx-auto"
-        />
+        <Laptop>
+          <img
+            alt={turtleBlocksData.images[2].alt}
+            src={turtleBlocksData.images[2].src}
+          ></img>
+        </Laptop>
 
         {/* Render Paragraph components dynamically */}
         {turtleBlocksSections.map((section, index) => (

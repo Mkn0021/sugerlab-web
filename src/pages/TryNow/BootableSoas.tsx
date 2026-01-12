@@ -2,17 +2,16 @@ import Header from '@/sections/Header';
 import Footer from '@/sections/Footer';
 import FeatureSection from '@/components/TryNow/FeatureSection';
 import { motion } from 'framer-motion';
-import { zoomFadeInAnimation } from '@/styles/Animations';
 import {
   bootableSoasData,
   logocardsdata,
-  mockupImage,
   SugarSteps,
 } from '@/constants/TryNowData/bootableSoasData';
 import StepsToUse from '@/components/TryNow/StepsToUse';
 import { useScroll } from '@/components/TryNow/useScroll';
 import LogoCard from '@/components/TryNow/LogoCard';
 import { useState } from 'react';
+import { Laptop } from './Laptop';
 
 const BootableSoasPage = () => {
   const [selectedSteps, setSelectedSteps] = useState(SugarSteps[0]);
@@ -24,14 +23,12 @@ const BootableSoasPage = () => {
       <main className="container mx-auto px-4 sm:px-6 md:px-8 py-6">
         <FeatureSection data={bootableSoasData} />
 
-        <motion.img
-          src={mockupImage.path}
-          alt="BootableSoasMockup"
-          variants={zoomFadeInAnimation}
-          initial="initial"
-          animate="animate"
-          className="w-[80%] mx-auto"
-        />
+        <Laptop>
+          <img
+            alt={bootableSoasData.images[0].alt}
+            src={bootableSoasData.images[0].src}
+          ></img>
+        </Laptop>
 
         <h2 className="text-3xl sm:text-4xl font-semibold border-b-2 border-gray-300 pb-2 font-[Caveat] text-center mx-auto w-fit mt-10">
           Try it now!
